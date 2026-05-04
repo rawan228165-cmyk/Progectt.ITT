@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sign in</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+ <link rel="stylesheet" href="dark.css" id="darkTheme" disabled>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("j.jpeg");
+  background-size: cover;
+  background-position: center;
+}
+
+.login-box {
+  width: 320px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ffffff;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #122d8e;
+  color: white;
+}
+
+.register {
+  margin-top: 10px;
+  color: white;
+}
+
+.register a {
+  color: #123f88;
+  text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="login-box">
+
+<form onsubmit="login(event)">
+
+    <div class="input-box">
+        <input type="email" id="email" placeholder="Email">
+    </div>
+
+    <div class="input-box">  
+        <input type="password" id="password" placeholder="Password">
+    </div>
+
+    <button type="submit">log in</button>
+
+</form>
+
+<div id="errorMsg" style="color:red; display:none; margin-top:10px;"></div>
+<div id="successMsg" style="color:lightgreen; display:none; margin-top:10px;">
+</div>
+
+<div class="register">
+    <p>Don't have an account? <a href="signup.html">sign up</a></p>
+</div>
+
+</nav>
+
+<script>
+function login(e){
+
+    e.preventDefault();
+
+    var mail = document.getElementById("email").value.trim();
+    var pass = document.getElementById("password").value;
+
+    hideMsg();
+
+    if(!mail || !pass){
+        showErr("enter email and password");
+        return;
+    }
+
+    var users = localStorage.getItem("users");
+
+    if(!users){
+        showErr("no users found");
+        return;
+    }
+
+    users = JSON.parse(users);
+
+    var ok = false;
+
+    for(var i = 0; i < users.length; i++){
+
+        if(users[i].email == mail && users[i].password == pass){
+
+            ok = true;
+
+            localStorage.setItem("currentUser", JSON.stringify(users[i]));
+
+            document.getElementById("successMsg").style.display = "block";
+
+            setTimeout(function(){
+                window.location = "home.html";
+            },1000);
+
+            break;
+        }
+    }
+
+    if(!ok){
+        showErr("wrong email or password");
+    }
+}
+function showErr(x){
+    var e = document.getElementById("errorMsg");
+    e.innerText = x;
+    e.style.display = "block";
+}
+function hideMsg(){
+    document.getElementById("errorMsg").style.display = "none";
+    document.getElementById("successMsg").style.display = "none";
+}
+
+</script>
+<script src="project.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy unit | Lumière</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css" id="lightTheme">
+    <link rel="stylesheet" href="dark.css" id="darkTheme" disabled>
+</head>
+<body>
+     <div class="menu-btn" id="menuBtn" >☰</div>
+    <header>
+        <div class="logo">Lumière</div>
+    </header>
+    <nav id="sidebar" class="sidebar">
+        <a href="home.html">Home</a>
+        <a href="residential.html">Residential</a>
+        <a href="commercial.html">Commercial</a>
+        <a href="media centre.html">Media centre</a>
+        <a href="aboutUs.html">About Us</a>
+        <a href="sell.html">Sell</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="container">
+        <h2 style="text-align: center;">Complete your Purchase</h2>
+        <div id="unitInfo" class="form-box"></div>
+        <div class="form-box">
+            <form id="payform">
+                <input type="text" id="name" placeholder="Full Name">
+                <input type="email" id="email" placeholder="Email">
+                <input type="text" id="phone" placeholder="Phone Number">
+
+                <select id="payment">
+                    <option value="">Payment Method</option>
+                    <option>Cash</option>
+                    <option>Installments</option>
+                </select>
+
+                <button type="submit">Confirm Purchase</button>
+
+            </form>
+        </div>
+    </div>
+<footer class="footer">
+    <h3>Find your place. Live your dream</h3>
+    <small> © 2026 Real Estate Project</small>
+</footer>
+ <script src="project.js"></script> 
+ <script>
+    let unit=JSON.parse(localStorage.getItem("selectedUnit"));
+    if(unit){
+        document.getElementById("unitInfo").innerHTML=
+        "<b>Selected Unit:</b><br>"+
+        "Type:"+ unit.type+"<br>"+
+        "Area:"+unit.area+"<br>"+
+        "Price:"+unit.price;
+    }
+    document.getElementById("buyForm").addEventListener("submit",function(e){
+     e.preventDefault() ;
+     let buyer={
+        name:name.value,
+        email:email.value,
+        phone:phone.value,
+        payment:payment.value,
+        unit:unit
+     };
+     localStorage.setItem("buyerData",JSON.stringify(buyer));
+     alert("Purchase Completed Successfully!");
+    });
+ </script>  
+</body>
+</html>

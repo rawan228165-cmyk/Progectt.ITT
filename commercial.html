@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commercial Developments | Lumière</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css" id="lightTheme">
+    <link rel="stylesheet" href="dark.css" id="darkTheme" disabled>
+    <style>
+        h2{text-align:center;margin-bottom:20px}
+    </style>
+</head>
+<body>
+    <div class="menu-btn" id="menuBtn" >☰</div>
+    <header>
+        <div class="logo"> Lumière</div>
+    </header>
+    <nav id="sidebar" class="sidebar">
+        <a href="home.html">Home</a>
+        <a href="residential.html">Residential</a>
+        <a href="commercial.html">Commercial</a>
+        <a href="media centre.html">Media centre</a>
+        <a href="aboutUs.html">About Us</a>
+        <a href="sell.html">Sell</a>
+         <a href="contact.html">Contact</a>
+    </nav>
+    </div>
+ <div class="container">
+    <div class="section-title">
+     <h1>Commercial Spaces</h1>
+      <p>Where business meets architectural excellence and opportunity turns into growth.</p>
+    </div>
+
+       <div class="gallery">
+            <img src="clinic.jpeg">
+            <img src="clinic2.jpeg">
+            <img src="clinic3.jpeg">
+        </div>
+        <table>
+            <tr><th colspan="2">Shop Details</th></tr>
+            <tr><td>Area</td><td>100m²</td></tr>
+            <tr><td>Location</td><td>Main Street</td></tr>
+            <tr><td>Suitable For</td><td>Clinic</td></tr>
+            <tr><td>Price</td><td>100,000</td></tr>
+        </table>
+        <button class="buy-btn" onclick="buyUnit('Clinic','100m²','100,000')">Rent</button> 
+       <br>
+       <br>
+       <br>
+       <div class="gallery">
+            <img src="market.jpeg">
+            <img src="market2.jpeg">
+            <img src="cafe33.jpeg">
+        </div>
+        <table>
+            <tr><th colspan="2">Shop Details</th></tr>
+            <tr><td>Area</td><td>400m²</td></tr>
+            <tr><td>Location</td><td>Main Street</td></tr>
+            <tr><td>Suitable For</td><td>Market</td></tr>
+            <tr><td>Price</td><td>200,000</td></tr>
+        </table>
+        <button class="buy-btn" onclick="buyUnit('market','400m²','200,000')">Rent</button>
+        <br>
+        <br>
+        <br>
+       <div class="gallery">
+            <img src="cafe.jpeg">
+            <img src="cafe2.jpeg">
+            <img src="cafe4.jpeg">
+        </div>
+        <table>
+            <tr><th colspan="2">Shop Details</th></tr>
+            <tr><td>Area</td><td>200m²</td></tr>
+            <tr><td>Location</td><td>Main Street</td></tr>
+            <tr><td>Suitable For</td><td>Cafe</td></tr>
+            <tr><td>Price</td><td>150,000</td></tr>
+        </table>
+        <button class="buy-btn" onclick="buyUnit('cafe','200m²','150,000')">Rent</button>
+        <br> 
+        <br>
+        <br>
+        <div class="section-title">
+        <p>Premium commercial spaces built for performance.</p>
+       </div>
+</div>       
+   <footer class="footer">
+    <h3>Find your place . Live your dream</h3>
+    <small> © 2026 Real Estate Project</small>
+    </footer> 
+   <script src="project.js"></script>
+</body>
+</html>

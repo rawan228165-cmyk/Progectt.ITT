@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Townhouse | Lumière</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css" id="lightTheme">
+    <link rel="stylesheet" href="dark.css" id="darkTheme" disabled>
+</head>
+<body>
+    <div class="menu-btn" id="menuBtn" >☰</div>
+    <header>
+        <div class="logo">Lumière</div>
+    </header>
+       <nav id="sidebar" class="sidebar">
+        <a href="home.html">Home</a>
+        <a href="residential.html">Residential</a>
+        <a href="commercial.html">Commercial</a>
+        <a href="media centre.html">Media centre</a>
+        <a href="aboutUs.html">About Us</a>
+        <a href="sell.html">Sell</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="container">
+           <h2 style="text-align: center;margin-bottom: 20px;">Townhouse Details</h2>
+        <div class="gallery">
+            <img src="t4.jpeg">
+            <img src="t6.jpeg">
+            <img src="t8.jpeg">
+            <img src="t7.jpeg">
+            <img src="t3.jpeg">
+            <img src="t1.jpeg">
+            <img src="t2.jpeg">
+         </div>
+         
+         <table>
+           <tr>
+            <th rowspan="2">Floor</th>
+            <th colspan="3">Spaces</th>
+           </tr>
+           <tr>
+            <td>Main Area</td>
+            <td>Kitchen</td>
+            <td>Bathrooms</td>
+           </tr>
+           <tr>
+            <td>Ground Floor</td>
+            <td>Reception + Dinig Area</td>
+            <td>Closed Kitchen</td>
+            <td>Guest Bathroom</td>
+           </tr>
+           <tr>
+            <td rowspan="2">First Floor</td>
+            <td>Master Bedroom</td>
+            <td rowspan="2">Kitchenette</td>
+            <td>Master Bathroom</td>
+           </tr>
+           <tr>
+            <td>2 Bedrooms + Living</td>
+            <td>Shared Bathroom</td>
+           </tr>
+           <tr>
+            <td>Roof</td>
+            <td colspan="2">Open Terrace + Laundry Area</td>
+            <td>Service Bathroom</td>
+           </tr>
+         </table>
+         <button class="buy-btn" onclick="buyUnit('Townhouse','250m²','24,000,000')">Buy</button>
+    </div>
+
+    <div class="lux-after-table">
+  <h2>Where Community Meets Comfort</h2>
+  <p>
+    Thoughtfully designed townhouse offering balance between privacy,
+    functionality, and modern neighborhood living.
+  </p>
+</div>
+
+    <footer class="footer">
+    <h3>Find your place . Live your dream</h3>
+    <small> © 2026 Real Estate Project</small>
+    </footer> 
+    <script src="project.js"></script>
+</body>
+</html>
